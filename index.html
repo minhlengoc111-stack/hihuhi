@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bức Thư An Ủi</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+    background:linear-gradient(-45deg,#89f7fe,#66a6ff,#c3cfe2,#f5f7fa);
+    background-size:400% 400%;
+    animation:bgMove 12s ease infinite;
+}
+
+@keyframes bgMove{
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+
+.container{
+    text-align:center;
+}
+
+.btn{
+    padding:15px 35px;
+    border:none;
+    border-radius:30px;
+    font-size:18px;
+    cursor:pointer;
+    background:white;
+    color:#4a6cf7;
+    box-shadow:0 10px 25px rgba(0,0,0,.2);
+    transition:.3s;
+}
+
+.btn:hover{
+    transform:translateY(-4px);
+}
+
+.letter{
+    width:420px;
+    max-width:90vw;
+    background:rgba(255,255,255,.95);
+    padding:30px;
+    border-radius:20px;
+    margin-top:20px;
+    box-shadow:0 15px 40px rgba(0,0,0,.2);
+
+    opacity:0;
+    transform:translateY(30px) scale(.9);
+    transition:1s;
+}
+
+.letter.show{
+    opacity:1;
+    transform:translateY(0) scale(1);
+}
+
+h1{
+    color:#4a6cf7;
+    margin-bottom:15px;
+}
+
+p{
+    color:#555;
+    line-height:1.8;
+    font-size:17px;
+}
+
+.heart{
+    position:absolute;
+    color:white;
+    font-size:20px;
+    animation:float 6s linear infinite;
+}
+
+@keyframes float{
+    from{
+        transform:translateY(100vh);
+        opacity:1;
+    }
+    to{
+        transform:translateY(-100px);
+        opacity:0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <button class="btn" onclick="openLetter()">
+        💌 Mở bức thư
+    </button>
+
+    <div class="letter" id="letter">
+        <h1>Gửi bạn 🌷</h1>
+
+        <p>
+            Mình không biết hôm nay bạn đang trải qua điều gì,
+            nhưng mình muốn nhắc rằng bạn đã cố gắng rất nhiều rồi.
+            Có những ngày mọi thứ không diễn ra như mong đợi,
+            và điều đó hoàn toàn bình thường.
+            <br><br>
+
+            Hãy cho bản thân thời gian nghỉ ngơi,
+            ăn một bữa ngon, ngủ một giấc thật sâu
+            và tin rằng những điều tốt đẹp vẫn đang chờ phía trước.
+            <br><br>
+
+            Bạn mạnh mẽ hơn bạn nghĩ,
+            và luôn có người quan tâm đến bạn.
+            🌸
+        </p>
+    </div>
+</div>
+
+<script>
+function openLetter(){
+    document.getElementById("letter").classList.add("show");
+}
+
+function createHeart(){
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "❤";
+
+    heart.style.left = Math.random()*100 + "vw";
+    heart.style.fontSize = (15 + Math.random()*25) + "px";
+
+    document.body.appendChild(heart);
+
+    setTimeout(()=>{
+        heart.remove();
+    },6000);
+}
+
+setInterval(createHeart,300);
+</script>
+
+</body>
+</html>
